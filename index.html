@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Dia e Noite</title>
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .ceu {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, #87ceeb, #87ceeb);
+    transition: background 2s linear;
+    animation: cicloDiaNoite 20s linear infinite;
+  }
+
+  .sol, .lua {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: all 2s linear;
+  }
+
+  .sol { background: yellow; }
+  .lua { background: #f0f0f0; }
+
+  @keyframes cicloDiaNoite {
+    0% { background: linear-gradient(to top, #87ceeb, #87ceeb); }
+    50% { background: linear-gradient(to top, #001d3d, #003566); }
+    100% { background: linear-gradient(to top, #87ceeb, #87ceeb); }
+  }
+
+  @keyframes moverSol {
+    0% { top: 50px; left: 10%; opacity: 1; }
+    50% { top: 400px; left: 90%; opacity: 0; }
+    100% { top: 50px; left: 10%; opacity: 1; }
+  }
+  
+  @keyframes moverLua {
+    0% { top: 400px; left: 90%; opacity: 0; }
+    50% { top: 50px; left: 10%; opacity: 1; }
+    100% { top: 400px; left: 90%; opacity: 0; }
+  }
+
+  .sol { animation: moverSol 20s linear infinite; }
+  .lua { animation: moverLua 20s linear infinite; }
+
+  .chao {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+    background: #2e8b57;
+  }
+
+</style>
+</head>
+<body>
+  <div class="ceu"></div>
+  <div class="sol"></div>
+  <div class="lua"></div>
+  <div class="chao"></div>
+</body>
+</html>
